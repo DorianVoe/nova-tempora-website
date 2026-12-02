@@ -23,6 +23,18 @@ Formulars. Die Aufnahme bestätigt der Vorstand separat per E-Mail.
 Die [Form.taxi-Dokumentation](https://docs.form.taxi/en/functional-fields)
 erklärt beide Formularfelder.
 
+## Rückfall für die Login-Navigation
+
+- **novatempora.ch (GitHub Pages):** Auf dem Veröffentlichungszweig den
+  Commit zur Login-Navigation mit `git revert <Commit-ID>` rückgängig machen,
+  pushen und den Pages-Build abwarten. Anschliessend die Startseiten auf Deutsch
+  und Englisch prüfen. Der vor der Freigabe geprüfte Stand von `main` war
+  `b59db4cbd9913705f90dbee8d71524b6fb472357`.
+- **Cloudflare Pages:** Falls das Projekt `nova-tempora-website` separat
+  aktualisiert wurde, unter **Deployments** das vorherige Produktionsdeployment
+  `7691e2b8-d46b-4ff1-9710-d57d4b60b6ef` auswählen und **Rollback to this
+  deployment** bestätigen. Dieser Rückfall betrifft den Cloudflare-Pages-Stand.
+
 ## Bankverbindung für freiwillige Förderbeiträge
 
 Die Einstellungen in `support-bank.js` gelten für die Vereins- und Anmeldeseiten
