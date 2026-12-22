@@ -123,23 +123,23 @@
               </div>
             </fieldset>
             <fieldset class="join-group">
-              <legend>Postadresse <span class="join-optional">Freiwillig</span></legend>
+              <legend>Postadresse</legend>
               <div class="form-grid">
                 <div class="field full">
-                  <label for="street_address">Strasse und Hausnummer</label>
-                  <input type="text" id="street_address" name="street_address" autocomplete="address-line1" maxlength="160">
+                  <label for="street_address">Strasse und Hausnummer <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="street_address" name="street_address" autocomplete="address-line1" maxlength="160" required pattern=".*\S.*">
                 </div>
                 <div class="field">
-                  <label for="postal_code">Postleitzahl</label>
-                  <input type="text" id="postal_code" name="postal_code" autocomplete="postal-code" maxlength="24">
+                  <label for="postal_code">Postleitzahl <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="postal_code" name="postal_code" autocomplete="postal-code" maxlength="24" required pattern=".*\S.*">
                 </div>
                 <div class="field">
-                  <label for="city">Ort</label>
-                  <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="100">
+                  <label for="city">Ort <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="100" required pattern=".*\S.*">
                 </div>
                 <div class="field full">
-                  <label for="country">Land</label>
-                  <input type="text" id="country" name="country" autocomplete="country-name" maxlength="100">
+                  <label for="country">Land <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="country" name="country" autocomplete="country-name" maxlength="100" required pattern=".*\S.*">
                 </div>
               </div>
             </fieldset>
@@ -147,9 +147,9 @@
               <legend>Interessen <span class="join-optional">Freiwillig</span></legend>
               <p class="join-help">Mehrfachauswahl möglich.</p>
               <div class="join-options">
-          <label class="join-option"><input type="checkbox" name="interest_history" value="yes"><span>Geschichte (History)</span></label>
+          <label class="join-option"><input type="checkbox" name="interest_history" value="yes"><span>Geschichte</span></label>
           <label class="join-option"><input type="checkbox" name="interest_technology" value="yes"><span>Technologie, KI und Zukunftstechnologien</span></label>
-          <label class="join-option"><input type="checkbox" name="interest_society" value="yes"><span>Gesellschaft (Society)</span></label>
+          <label class="join-option"><input type="checkbox" name="interest_society" value="yes"><span>Gesellschaft</span></label>
           <label class="join-option"><input type="checkbox" name="interest_networking" value="yes"><span>Networking</span></label>
           <label class="join-option"><input type="checkbox" name="interest_interdisciplinary_projects" value="yes"><span>Interdisziplinäre Projekte</span></label>
           <label class="join-option"><input type="checkbox" name="interest_other" value="yes"><span>Andere Themen</span></label>

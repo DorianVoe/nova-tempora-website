@@ -123,23 +123,23 @@
               </div>
             </fieldset>
             <fieldset class="join-group">
-              <legend>Postal address <span class="join-optional">Optional</span></legend>
+              <legend>Postal address</legend>
               <div class="form-grid">
                 <div class="field full">
-                  <label for="street_address">Street and house number</label>
-                  <input type="text" id="street_address" name="street_address" autocomplete="address-line1" maxlength="160">
+                  <label for="street_address">Street and house number <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="street_address" name="street_address" autocomplete="address-line1" maxlength="160" required pattern=".*\S.*">
                 </div>
                 <div class="field">
-                  <label for="postal_code">Postcode</label>
-                  <input type="text" id="postal_code" name="postal_code" autocomplete="postal-code" maxlength="24">
+                  <label for="postal_code">Postcode <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="postal_code" name="postal_code" autocomplete="postal-code" maxlength="24" required pattern=".*\S.*">
                 </div>
                 <div class="field">
-                  <label for="city">City or town</label>
-                  <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="100">
+                  <label for="city">City or town <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="100" required pattern=".*\S.*">
                 </div>
                 <div class="field full">
-                  <label for="country">Country</label>
-                  <input type="text" id="country" name="country" autocomplete="country-name" maxlength="100">
+                  <label for="country">Country <span class="required" aria-hidden="true">*</span></label>
+                  <input type="text" id="country" name="country" autocomplete="country-name" maxlength="100" required pattern=".*\S.*">
                 </div>
               </div>
             </fieldset>
