@@ -38,13 +38,11 @@ erklärt beide Formularfelder.
 ## Bankverbindung für freiwillige Förderbeiträge
 
 Die Einstellungen in `support-bank.js` gelten für die Vereins- und Anmeldeseiten
-in beiden Sprachen. Bis zur Freigabe steht dort nur «Bankverbindung folgt in Kürze.».
+in beiden Sprachen. Die freigegebene Bankverbindung wird dort zentral gepflegt;
+die IBAN-Kopierfunktion ist ebenfalls in diesem Skript umgesetzt.
 
-1. `accountHolder` und `bank` anhand der Kontoeröffnungsunterlagen prüfen und
-   die bestätigte Schweizer IBAN in `iban` eintragen. `paymentReference` enthält
-   den Zahlungszweck auf Deutsch und Englisch.
-2. Optional den geprüften Swiss-QR-Zahlteil als Bild im Ordner `images/` ablegen
-   und den Pfad ab der Website-Wurzel ohne führenden Schrägstrich in `qrImage`
-   eintragen. Ohne Eintrag werden nur die Bankdaten angezeigt.
-3. Erst nach Prüfung aller Angaben `confirmed` auf `true` setzen. Die Karte auf
-   allen vier Seiten vor der Veröffentlichung kontrollieren.
+Optional kann ein geprüfter Swiss-QR-Zahlteil als Bild im Ordner `images/` abgelegt
+und der Pfad ab der Website-Wurzel ohne führenden Schrägstrich in `qrImage`
+eingetragen werden. Ohne Eintrag werden nur die Bankdaten angezeigt.
+Nach Änderungen die Karte auf allen vier Seiten vor der Veröffentlichung kontrollieren
+und den Cache-Parameter von `support-bank.js` aktualisieren.

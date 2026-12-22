@@ -264,13 +264,41 @@
 }
 .support-bank-status { color: var(--gold-soft); }
 .support-bank-details { display: grid; gap: 9px; margin: 0; }
-.support-bank-details div { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: 8px; }
+.support-bank-details div { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.48fr); gap: 8px; }
 .support-bank-details dt { color: var(--muted); }
 .support-bank-details dd { margin: 0; overflow-wrap: anywhere; }
-.support-iban { font-variant-numeric: tabular-nums; }
+.support-iban {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.support-iban > [data-bank-field="iban"] { white-space: nowrap; font-size: .92rem; }
+.support-copy {
+  min-height: 32px;
+  padding: 5px 10px;
+  border: 1px solid rgba(235, 189, 112, .42);
+  border-radius: 999px;
+  color: var(--gold-soft);
+  background: rgba(5, 20, 33, .55);
+  font: inherit;
+  font-size: .78rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.support-copy:hover,
+.support-copy:focus-visible,
+.support-copy.is-copied {
+  color: #071827;
+  border-color: var(--gold);
+  background: var(--gold);
+}
+.support-copy:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .support-bank-qr { margin-top: 16px; }
 .support-bank-qr img { max-width: 100%; height: auto; }
-@media (min-width: 761px) {
+@media (min-width: 961px) {
   .support-panel-wide { grid-template-columns: minmax(0, 1.7fr) minmax(230px, 1fr); align-items: center; }
 }
 .join-fee {
