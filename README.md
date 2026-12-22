@@ -39,7 +39,7 @@ erklärt beide Formularfelder.
 
 Die Einstellungen in `support-bank.js` gelten für die Vereins- und Anmeldeseiten
 in beiden Sprachen. Die freigegebene Bankverbindung wird dort zentral gepflegt;
-die IBAN-Kopierfunktion ist ebenfalls in diesem Skript umgesetzt.
+die IBAN wird als normaler, markierbarer Text ausgegeben.
 
 Optional kann ein geprüfter Swiss-QR-Zahlteil als Bild im Ordner `images/` abgelegt
 und der Pfad ab der Website-Wurzel ohne führenden Schrägstrich in `qrImage`

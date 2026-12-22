@@ -10,11 +10,6 @@
     qrImage: ''
   };
 
-  const copyLabels = {
-    de: { copy: 'IBAN kopieren', copied: 'Kopiert!', error: 'Bitte manuell kopieren.' },
-    en: { copy: 'Copy IBAN', copied: 'Copied!', error: 'Please copy manually.' }
-  };
-
   const language = document.documentElement.lang.startsWith('en') ? 'en' : 'de';
   const iban = bankDetails.iban.replace(/\s/g, '').toUpperCase();
   const fields = {
@@ -34,24 +29,6 @@
     !Object.values(fields).every(Boolean)
   ) return;
 
-  const copyIban = async () => {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(fields.iban);
-      return;
-    }
-
-    const input = document.createElement('textarea');
-    input.value = fields.iban;
-    input.setAttribute('readonly', '');
-    input.style.position = 'fixed';
-    input.style.opacity = '0';
-    document.body.append(input);
-    input.select();
-    const copied = document.execCommand('copy');
-    input.remove();
-    if (!copied) throw new Error('Clipboard copy failed');
-  };
-
   const imagesDirectory = new URL('images/', document.currentScript.src);
   for (const card of document.querySelectorAll('[data-support-bank]')) {
     for (const [field, value] of Object.entries(fields)) {
@@ -59,27 +36,6 @@
     }
     card.querySelector('[data-bank-pending]').hidden = true;
     card.querySelector('[data-bank-details]').hidden = false;
-
-    const copyButton = card.querySelector('[data-copy-iban]');
-    const copyLabel = copyButton.querySelector('[data-copy-label]');
-    const copyStatus = card.querySelector('[data-copy-status]');
-    copyButton.setAttribute('aria-label', copyLabels[language].copy);
-    copyButton.addEventListener('click', async () => {
-      try {
-        await copyIban();
-        copyLabel.textContent = copyLabels[language].copied;
-        copyStatus.textContent = copyLabels[language].copied;
-        copyButton.classList.add('is-copied');
-      } catch {
-        copyStatus.textContent = copyLabels[language].error;
-      }
-
-      window.setTimeout(() => {
-        copyLabel.textContent = copyLabels[language].copy;
-        copyStatus.textContent = '';
-        copyButton.classList.remove('is-copied');
-      }, 2200);
-    });
 
     if (!bankDetails.qrImage) continue;
     const qrUrl = new URL(bankDetails.qrImage, document.currentScript.src);
